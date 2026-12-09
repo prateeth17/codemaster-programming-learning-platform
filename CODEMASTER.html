@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>CODEMASTER</title>
+<meta name="claude:search" content="CODEMASTER is a programming learning app for Python, Java and C. Users log in by name, work through locked chapters with practice questions, browse searchable example programs, and track progress. Dark navy look with light and dark themes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f6fb;--card:#fff;--tx:#121a2e;--mu:#5b667f;--bd:#d9deeb;--ac:#3b6cff;--code:#0e1426;--ok:#1f9d63}
+:root:not([data-theme="light"]){}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070b16;--card:#101831;--tx:#e8ecf8;--mu:#93a0c0;--bd:#223058}}
+:root[data-theme="dark"]{--bg:#070b16;--card:#101831;--tx:#e8ecf8;--mu:#93a0c0;--bd:#223058}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:600}
+.btn.g{background:transparent;color:var(--tx);border:1px solid var(--bd)}.btn:disabled{opacity:.4;cursor:not-allowed}
+input,textarea,select{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:9px 12px;width:100%}
+#login{min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#14286b,#050810 70%);color:#fff;padding:20px}
+.lc{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:36px;max-width:380px;width:100%;text-align:center;animation:up .7s ease}
+.lc h1{letter-spacing:.2em;margin:.2em 0}.lc input{margin:16px 0;color:#fff;background:rgba(0,0,0,.35)}
+.sym{font:700 34px ui-monospace,monospace;color:#7aa2ff;animation:fl 3s ease-in-out infinite}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}@keyframes fl{50%{transform:translateY(-6px)}}
+nav{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.logo{font-weight:800;letter-spacing:.12em;cursor:pointer}.logo b{color:var(--ac)}
+.ic{width:38px;height:38px;border-radius:50%;border:1px solid var(--bd);background:var(--bg);cursor:pointer;color:var(--tx);margin-left:8px}
+.pop{position:absolute;right:14px;top:60px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;width:270px;box-shadow:0 10px 30px #0004;z-index:9}
+main{max-width:1000px;margin:0 auto;padding:22px 18px 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px}
+.card h3{margin:.2em 0}.mu{color:var(--mu)}.tag{font-size:12px;border:1px solid var(--bd);border-radius:20px;padding:1px 9px;margin-right:4px;color:var(--mu)}
+pre{background:var(--code);color:#cfe0ff;padding:14px;border-radius:10px;overflow-x:auto;font-size:14px}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.chs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.chs button{width:42px;height:38px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+.chs .d{background:var(--ok);color:#fff}.chs .c{outline:2px solid var(--ac)}.chs .l{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{width:auto}.row input{flex:1;min-width:150px}
+.msg{padding:10px 14px;border-radius:10px;background:#1f9d6322;color:var(--ok);margin:10px 0}.msg.e{background:#e5484d22;color:#e5484d}
+</style></head><body><div id="app"></div>
+<script>
+var mem={};function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return mem[k]!==undefined?mem[k]:d}}
+function sv(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var T=function(s){return s.split("|")};
+var LANG={
+py:{n:"Python",ic:"🐍",d:"Readable, versatile language for scripting, data and web.",ch:T("Introduction to Python and Installation|Syntax, Variables and Data Types|Operators and Expressions|Input, Output and Type Conversion|Conditional Statements|Loops: for and while|Break, Continue and Pass|Strings and String Methods|Lists and List Methods|Tuples and Sets|Dictionaries and Dictionary Methods|Functions and Parameters|Recursion and Lambda Functions|Modules and Packages|File Handling|Exception Handling|OOP Fundamentals|Classes, Objects and Constructors|Inheritance and Polymorphism|Encapsulation and Abstraction|Iterators and Generators|Comprehensions|Regular Expressions|Date, Time and Standard Libraries|JSON and CSV|Decorators and Advanced Functions|Database Connectivity|APIs and HTTP Requests|Multithreading and Multiprocessing|Advanced Projects and Best Practices"),
+ how:["Install Python from python.org and tick Add to PATH.","Install VS Code (or use IDLE, which ships with Python).","Create hello.py containing print(\"Hello, World!\").","Open a terminal in that folder and run: python hello.py","Read errors from the bottom up: the last line names the problem. Use print() to debug.","Install packages with: pip install requests"],
+ ex:"print(\"Hello, World!\")",out:"Hello, World!",mist:"Mixing tabs and spaces, or forgetting the colon after if/for/def.",q:["Which command runs hello.py?","python hello.py","javac hello.py","gcc hello.py"]},
+java:{n:"Java",ic:"☕",d:"Object-oriented, platform-independent language for enterprise and Android.",ch:T("Introduction to Java and Installation|Architecture: JDK, JRE and JVM|Syntax, Variables and Data Types|Operators and Expressions|Input and Output|Conditional Statements|Loops|Arrays|Strings and String Methods|Methods and Overloading|Classes and Objects|Constructors and this Keyword|Encapsulation|Inheritance|Polymorphism|Abstraction and Interfaces|Packages and Access Modifiers|Exception Handling|Wrapper Classes and Autoboxing|Collections Framework|Generics|File Handling and I/O Streams|Multithreading|Synchronization and Concurrency|Lambda Expressions|Stream API|JDBC and Databases|Networking and Sockets|Java 8+ and Modern Java|Advanced Projects and Best Practices"),
+ how:["Install a JDK (for example Temurin 21) and set JAVA_HOME to its folder.","Install VS Code or IntelliJ IDEA.","Create Main.java with a class named Main and a main method.","Compile with: javac Main.java","Run with: java Main (no .java extension).","The public class name must match the file name exactly."],
+ ex:"public class Main {\n  public static void main(String[] args) {\n    System.out.println(\"Hello, World!\");\n  }\n}",out:"Hello, World!",mist:"Class name differing from the file name, or running java Main.java instead of java Main.",q:["Which command compiles Main.java?","javac Main.java","java Main.java","gcc Main.java"]},
+c:{n:"C Programming",ic:"⚙️",d:"Fast, low-level language that teaches how computers really work.",ch:T("Introduction to C and Installation|Structure of a C Program|Variables, Constants and Data Types|Operators and Expressions|Input and Output Functions|Conditional Statements|Loops|Break, Continue and Goto|Arrays|Two-Dimensional Arrays|Strings and String Functions|Functions and Prototypes|Recursion|Storage Classes|Pointers Fundamentals|Pointer Arithmetic|Pointers and Arrays|Pointers and Functions|Dynamic Memory Allocation|Structures|Unions and Enumerations|Typedef and User-Defined Types|File Handling|Preprocessor Directives|Command-Line Arguments|Function Pointers|Bitwise Operators|Linked Lists|Stacks, Queues and Data Structures|Advanced Projects and Best Practices"),
+ how:["Install GCC (MinGW or MSYS2 on Windows, build-essential on Linux, Xcode tools on macOS).","Set up VS Code with the C/C++ extension.","Create hello.c using #include <stdio.h> and a main function.","Compile with: gcc hello.c -o hello","Run with ./hello (hello.exe on Windows).","Read compiler errors from the first one; later ones are often side effects."],
+ ex:"#include <stdio.h>\nint main() {\n  printf(\"Hello, World!\\n\");\n  return 0;\n}",out:"Hello, World!",mist:"Forgetting the semicolon, or not including stdio.h before using printf.",q:["Which command compiles hello.c?","gcc hello.c -o hello","python hello.c","java hello.c"]}};
+var P=[
+["Factorial of a number","Recursion","Easy","Print n! for a given n.","5","120","Multiply 1..n in a loop.",
+"n = int(input())\nf = 1\nfor i in range(2, n+1):\n    f *= i\nprint(f)",
+"import java.util.*;\npublic class Main {\n  public static void main(String[] a) {\n    int n = new Scanner(System.in).nextInt();\n    long f = 1;\n    for (int i = 2; i <= n; i++) f *= i;\n    System.out.println(f);\n  }\n}",
+"#include <stdio.h>\nint main() {\n  int n; long f = 1;\n  scanf(\"%d\", &n);\n  for (int i = 2; i <= n; i++) f *= i;\n  printf(\"%ld\\n\", f);\n  return 0;\n}"],
+["Fibonacci series","Loops","Easy","Print the first n Fibonacci numbers.","6","0 1 1 2 3 5","Keep the last two values and add them.",
+"n = int(input())\na, b = 0, 1\nfor _ in range(n):\n    print(a, end=' ')\n    a, b = b, a + b",
+"import java.util.*;\npublic class Main {\n  public static void main(String[] x) {\n    int n = new Scanner(System.in).nextInt();\n    int a = 0, b = 1;\n    for (int i = 0; i < n; i++) { System.out.print(a + \" \"); int t = a + b; a = b; b = t; }\n  }\n}",
+"#include <stdio.h>\nint main() {\n  int n, a = 0, b = 1, t;\n  scanf(\"%d\", &n);\n  for (int i = 0; i < n; i++) { printf(\"%d \", a); t = a + b; a = b; b = t; }\n  return 0;\n}"],
+["Prime number check","Number-Based Programs","Easy","Tell whether n is prime.","17","Prime","Test divisors up to the square root of n.",
+"n = int(input())\nprime = n > 1 and all(n % i for i in range(2, int(n**0.5) + 1))\nprint('Prime' if prime else 'Not prime')",
+"import java.util.*;\npublic class Main {\n  public static void main(String[] x) {\n    int n = new Scanner(System.in).nextInt();\n    boolean p = n > 1;\n    for (int i = 2; i * i <= n; i++) if (n % i == 0) p = false;\n    System.out.println(p ? \"Prime\" : \"Not prime\");\n  }\n}",
+"#include <stdio.h>\nint main() {\n  int n, p = 1;\n  scanf(\"%d\", &n);\n  if (n < 2) p = 0;\n  for (int i = 2; i * i <= n; i++) if (n % i == 0) p = 0;\n  printf(p ? \"Prime\\n\" : \"Not prime\\n\");\n  return 0;\n}"],
+["Palindrome string","String Programs","Easy","Check if a word reads the same backwards.","level","Palindrome","Compare the string with its reverse.",
+"s = input()\nprint('Palindrome' if s == s[::-1] else 'Not palindrome')",
+"import java.util.*;\npublic class Main {\n  public static void main(String[] x) {\n    String s = new Scanner(System.in).next();\n    String r = new StringBuilder(s).reverse().toString();\n    System.out.println(s.equals(r) ? \"Palindrome\" : \"Not palindrome\");\n  }\n}",
+"#include <stdio.h>\n#include <string.h>\nint main() {\n  char s[100]; int ok = 1;\n  scanf(\"%99s\", s);\n  int n = strlen(s);\n  for (int i = 0; i < n / 2; i++) if (s[i] != s[n-1-i]) ok = 0;\n  printf(ok ? \"Palindrome\\n\" : \"Not palindrome\\n\");\n  return 0;\n}"],
+["Bubble sort","Searching and Sorting","Medium","Sort an array ascending.","5 2 9 1","1 2 5 9","Repeatedly swap adjacent out-of-order pairs.",
+"a = list(map(int, input().split()))\nfor i in range(len(a)):\n    for j in range(len(a) - i - 1):\n        if a[j] > a[j+1]:\n            a[j], a[j+1] = a[j+1], a[j]\nprint(*a)",
+"import java.util.*;\npublic class Main {\n  public static void main(String[] x) {\n    int[] a = {5, 2, 9, 1};\n    for (int i = 0; i < a.length; i++)\n      for (int j = 0; j < a.length - i - 1; j++)\n        if (a[j] > a[j+1]) { int t = a[j]; a[j] = a[j+1]; a[j+1] = t; }\n    System.out.println(Arrays.toString(a));\n  }\n}",
+"#include <stdio.h>\nint main() {\n  int a[] = {5, 2, 9, 1}, n = 4;\n  for (int i = 0; i < n; i++)\n    for (int j = 0; j < n - i - 1; j++)\n      if (a[j] > a[j+1]) { int t = a[j]; a[j] = a[j+1]; a[j+1] = t; }\n  for (int i = 0; i < n; i++) printf(\"%d \", a[i]);\n  return 0;\n}"],
+["Linear search","Searching and Sorting","Easy","Find the index of a value.","3 8 4 | find 4","2","Scan every element until it matches.",
+"a = [3, 8, 4]\nk = 4\nprint(a.index(k) if k in a else -1)",
+"public class Main {\n  public static void main(String[] x) {\n    int[] a = {3, 8, 4}; int k = 4, r = -1;\n    for (int i = 0; i < a.length; i++) if (a[i] == k) { r = i; break; }\n    System.out.println(r);\n  }\n}",
+"#include <stdio.h>\nint main() {\n  int a[] = {3, 8, 4}, k = 4, r = -1;\n  for (int i = 0; i < 3; i++) if (a[i] == k) { r = i; break; }\n  printf(\"%d\\n\", r);\n  return 0;\n}"],
+["Right-angled star pattern","Pattern Programs","Easy","Print a triangle of stars with n rows.","3","*\n**\n***","Row i prints i stars.",
+"n = int(input())\nfor i in range(1, n+1):\n    print('*' * i)",
+"import java.util.*;\npublic class Main {\n  public static void main(String[] x) {\n    int n = new Scanner(System.in).nextInt();\n    for (int i = 1; i <= n; i++) System.out.println(\"*\".repeat(i));\n  }\n}",
+"#include <stdio.h>\nint main() {\n  int n;\n  scanf(\"%d\", &n);\n  for (int i = 1; i <= n; i++) {\n    for (int j = 0; j < i; j++) putchar('*');\n    putchar('\\n');\n  }\n  return 0;\n}"],
+["Sum of digits","Number-Based Programs","Easy","Add the digits of a number.","1234","10","Take n % 10, then divide n by 10, repeatedly.",
+"n = int(input())\ns = 0\nwhile n:\n    s += n % 10\n    n //= 10\nprint(s)",
+"import java.util.*;\npublic class Main {\n  public static void main(String[] x) {\n    int n = new Scanner(System.in).nextInt(), s = 0;\n    while (n > 0) { s += n % 10; n /= 10; }\n    System.out.println(s);\n  }\n}",
+"#include <stdio.h>\nint main() {\n  int n, s = 0;\n  scanf(\"%d\", &n);\n  while (n > 0) { s += n % 10; n /= 10; }\n  printf(\"%d\\n\", s);\n  return 0;\n}"]];
+var K={py:3,java:4,c:5};
+var U=ld("cm_user",null),D=ld("cm_data",{}),V={v:"home"},app=document.getElementById("app");
+function dd(l){return D[l]=D[l]||{done:[],ans:{},pd:[]}}
+function pct(l){var d=dd(l);return Math.round((d.done.length/30*70)+(d.pd.length/P.length*30))}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function go(v){V=v;V.pop=0;draw()}
+function nav(){return '<nav><div class="logo" onclick="go({v:\'home\'})">&lt;/&gt; CODE<b>MASTER</b></div><div><button class="ic" title="Profile" onclick="V.pop=V.pop==1?0:1;draw()">'+esc(U[0].toUpperCase())+'</button><button class="ic" title="Settings" onclick="V.pop=V.pop==2?0:2;draw()">⚙</button></div></nav>'+
+(V.pop==1?'<div class="pop"><b>'+esc(U)+'</b><p class="mu">Learner profile<br>Status: <span style="color:var(--ok)">SIGNED IN</span></p><button class="btn" onclick="logout()">Logout</button></div>':'')+
+(V.pop==2?'<div class="pop"><b>Edit profile</b><input id="nu" value="'+esc(U)+'" style="margin:8px 0"><div class="row"><button class="btn" onclick="saveName()">Save</button><button class="btn g" onclick="V.pop=0;draw()">Cancel</button></div><hr style="border-color:var(--bd)"><b>Theme</b><div class="row" style="margin-top:8px"><button class="btn g" onclick="theme(\'light\')">Light</button><button class="btn g" onclick="theme(\'dark\')">Dark</button></div></div>':'')}
+function theme(t){document.documentElement.dataset.theme=t;sv("cm_theme",t)}
+function saveName(){var n=document.getElementById("nu").value.trim();if(!n)return;U=n;sv("cm_user",U);V.pop=0;draw()}
+function logout(){U=null;sv("cm_user",null);draw()}
+function login(){var n=document.getElementById("nm").value.trim();if(!n){document.getElementById("er").textContent="Please enter your name.";return}U=n;sv("cm_user",n);go({v:"home"})}
+function draw(){
+ if(!U){app.innerHTML='<div id="login"><div class="lc"><div class="sym">&lt;/&gt; { } ;</div><h1>CODEMASTER</h1><p style="opacity:.8">Learn. Code. Practice. Master.</p><input id="nm" placeholder="Enter Your Name" onkeydown="if(event.key==\'Enter\')login()"><div id="er" style="color:#ff8a8a;min-height:22px"></div><button class="btn" style="width:100%" onclick="login()">LOGIN</button></div></div>';return}
+ var h=nav()+'<main>',v=V.v;
+ if(v=="home"){h+='<h2>Welcome, '+esc(U)+'!</h2><p class="mu">Choose a language to begin.</p><div class="grid">';
+  for(var k in LANG){h+='<div class="card"><div style="font-size:40px">'+LANG[k].ic+'</div><h3>'+LANG[k].n+'</h3><p class="mu">'+LANG[k].d+'</p><div class="bar"><i style="width:'+pct(k)+'%"></i></div><p class="mu">'+pct(k)+'% complete</p><button class="btn" onclick="go({v:\'lang\',l:\''+k+'\'})">START LEARNING</button></div>'}h+='</div>'}
+ else{var l=V.l,X=LANG[l],d=dd(l);h+='<button class="btn g" onclick="go({v:\'home\'})">← Back to Dashboard</button> ';
+  if(v=="lang"){h+='<h2>'+X.n.toUpperCase()+' PROGRAMMING</h2><p class="mu">From Beginner to Advanced.</p><div class="card"><div class="bar"><i style="width:'+pct(l)+'%"></i></div><p>Progress '+pct(l)+'% · Chapters '+d.done.length+'/30 · Programs '+d.pd.length+'/'+P.length+'</p></div><br><div class="grid">'+
+   '<div class="card"><h3>How to Execute '+X.n+'</h3><button class="btn" onclick="go({v:\'how\',l:\''+l+'\'})">Open</button></div>'+
+   '<div class="card"><h3>'+X.n+' Notes: 30 Chapters</h3><button class="btn" onclick="go({v:\'notes\',l:\''+l+'\',q:\'\'})">Open</button></div>'+
+   '<div class="card"><h3>'+X.n+' Programs</h3><p class="mu">'+P.length+' available so far</p><button class="btn" onclick="go({v:\'progs\',l:\''+l+'\',q:\'\',c:\'\',df:\'\'})">Open</button></div></div>'}
+  if(v=="how"){h+='<h2>How to execute '+X.n+'</h2><div class="card"><ol>'+X.how.map(function(s){return'<li>'+esc(s)+'</li>'}).join("")+'</ol><h4>First program</h4><pre>'+esc(X.ex)+'</pre><p><b>Expected output:</b> '+esc(X.out)+'</p><p><b>Common mistake:</b> '+esc(X.mist)+'</p></div>'}
+  if(v=="notes"){var ci=V.ch;if(ci==null){h+='<h2>'+X.n+' Notes</h2><input placeholder="Search chapter number, title or keyword" value="'+esc(V.q||"")+'" oninput="V.q=this.value;draw();var e=document.querySelector(\'main input\');e.focus();e.setSelectionRange(99,99)"><div class="chs">';
+    X.ch.forEach(function(t,i){var ok=i==0||d.done.indexOf(i-1)>-1,m=((i+1)+" "+t).toLowerCase().indexOf((V.q||"").toLowerCase())>-1;if(!m)return;h+='<div class="card" style="width:100%;opacity:'+(ok?1:.5)+'"><div class="row"><b>'+(i+1)+'. '+esc(t)+'</b> '+(d.done.indexOf(i)>-1?'<span class="tag">Completed</span>':ok?'<span class="tag">Current</span>':'<span class="tag">Locked</span>')+'<button class="btn g" style="margin-left:auto" '+(ok?'':'disabled')+' onclick="go({v:\'notes\',l:\''+l+'\',ch:'+i+'})">Open</button></div></div>'});h+='</div>'}
+   else h+=chap(l,ci)}
+  if(v=="progs"){var pr=V.p;if(pr==null){var cats=[],i;P.forEach(function(p){if(cats.indexOf(p[1])<0)cats.push(p[1])});
+    h+='<h2>'+X.n+' Programs</h2><div class="row"><input placeholder="Search name, number, topic or keyword" value="'+esc(V.q||"")+'" oninput="V.q=this.value;draw();var e=document.querySelector(\'main input\');e.focus();e.setSelectionRange(99,99)"><select onchange="V.c=this.value;draw()"><option value="">All categories</option>'+cats.map(function(c){return'<option'+(V.c==c?' selected':'')+'>'+c+'</option>'}).join("")+'</select><select onchange="V.df=this.value;draw()"><option value="">All levels</option>'+["Easy","Medium"].map(function(c){return'<option'+(V.df==c?' selected':'')+'>'+c+'</option>'}).join("")+'</select></div><br>';
+    P.forEach(function(p,i){var s=((i+1)+" "+p.slice(0,4).join(" ")).toLowerCase();if(V.q&&s.indexOf(V.q.toLowerCase())<0)return;if(V.c&&p[1]!=V.c)return;if(V.df&&p[2]!=V.df)return;
+     h+='<div class="card" style="margin-bottom:10px"><div class="row"><b>#'+(i+1)+' '+esc(p[0])+'</b><span class="tag">'+p[1]+'</span><span class="tag">'+p[2]+'</span>'+(d.pd.indexOf(i)>-1?'<span class="tag">Done</span>':'')+'<button class="btn g" style="margin-left:auto" onclick="V.p='+i+';draw()">Open</button></div></div>'})}
+   else{var p=P[pr];h+='<br><br><button class="btn g" onclick="V.p=null;draw()">← All programs</button><div class="card" style="margin-top:12px"><h2>#'+(pr+1)+' '+esc(p[0])+'</h2><span class="tag">'+p[1]+'</span><span class="tag">'+p[2]+'</span><p><b>Problem:</b> '+esc(p[3])+'</p><p><b>Approach:</b> '+esc(p[6])+'</p><pre>'+esc(p[K[l]+2])+'</pre><p><b>Sample input:</b> '+esc(p[4])+'</p><p><b>Expected output:</b></p><pre>'+esc(p[5])+'</pre><button class="btn" onclick="pdone('+pr+')">Mark as done</button></div>'}}
+ }
+ app.innerHTML=h+'</main>'}
+function pdone(i){var d=dd(V.l);if(d.pd.indexOf(i)<0)d.pd.push(i);sv("cm_data",D);draw()}
+function chap(l,i){var X=LANG[l],d=dd(l),t=X.ch[i],done=d.done.indexOf(i)>-1,a=d.ans[i]||"",first=i==0,h='';
+ h+='<br><br><div class="chs">'+X.ch.map(function(_,j){var ok=j==0||d.done.indexOf(j-1)>-1;return'<button class="'+(d.done.indexOf(j)>-1?'d':'')+' '+(j==i?'c':'')+' '+(ok?'':'l')+'" '+(ok?'onclick="go({v:\'notes\',l:\''+l+'\',ch:'+j+'})"':'disabled')+'>'+(j+1)+'</button>'}).join("")+'</div>';
+ h+='<div class="card"><h2>Chapter '+(i+1)+': '+esc(t)+'</h2><h4>Learning objectives</h4><ul><li>Understand the key ideas of '+esc(t.toLowerCase())+'.</li><li>Write and run a small example.</li><li>Recognise and avoid common mistakes.</li></ul>';
+ if(first)h+='<h4>Example</h4><pre>'+esc(X.ex)+'</pre><p><b>Output:</b> '+esc(X.out)+'</p><p><b>Common mistake:</b> '+esc(X.mist)+'</p><h4>Practice question</h4><p>'+esc(X.q[0])+'</p>'+[1,2,3].map(function(n){return'<label style="display:block"><input type="radio" name="q" style="width:auto" value="'+n+'"'+(a==n?' checked':'')+'> '+esc(X.q[n])+'</label>'}).join("");
+ else h+='<p class="mu">Detailed lesson text for this chapter is still to be written. Use the practice task to record your own notes.</p><h4>Practice task</h4><p>In your own words (at least 20 characters), summarise '+esc(t)+' and give one example.</p><textarea id="ta" rows="4">'+esc(a)+'</textarea>';
+ h+='<div id="mg"></div><div class="row" style="margin-top:14px"><button class="btn g" onclick="saveP('+i+',1)">SAVE PROGRESS</button><button class="btn" onclick="sub('+i+')">SUBMIT</button><button class="btn" '+(done&&i<29?'':'disabled')+' onclick="go({v:\'notes\',l:\''+l+'\',ch:'+(i+1)+'})">NEXT CHAPTER</button></div></div>';return h}
+function cur(i){if(i==0){var r=document.querySelector('input[name=q]:checked');return r?r.value:""}var t=document.getElementById("ta");return t?t.value:""}
+function saveP(i,show){var d=dd(V.l);d.ans[i]=cur(i);sv("cm_data",D);if(show)msg("Progress saved.")}
+function msg(t,e){document.getElementById("mg").innerHTML='<div class="msg'+(e?' e':'')+'">'+t+'</div>'}
+function sub(i){saveP(i);var a=cur(i),ok=i==0?a=="1":a.trim().length>=20;
+ if(!ok){msg(i==0?"Not quite. Check the answer and try again.":"Please write at least 20 characters.",1);return}
+ var d=dd(V.l);if(d.done.indexOf(i)<0)d.done.push(i);sv("cm_data",D);draw();msg("Chapter completed! Next chapter unlocked.")}
+var th=ld("cm_theme",null);if(th)document.documentElement.dataset.theme=th;
+draw();
+</script></body></html>
